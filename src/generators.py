@@ -24,5 +24,3 @@ def card_number_generator(start, stop):
         formatted = " ".join(card_number[i:i + 4] for i in range(0, 16, 4))
         yield formatted
 
-#for card_number in card_number_generator(10000, 20000):
-#   print(card_number)

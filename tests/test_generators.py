@@ -12,9 +12,21 @@ def test_card_number_generator():
     assert result == expected_result
 
 
+def test_card_number_generator_apper_limit():
+
+
+
 def test_transaction_descriptions(transactions):
     descriptions = transaction_descriptions(transactions)
     assert next(descriptions) == 'Перевод организации'
+
+
+def test_descriptions_empty_list():
+    """Пустой список — генератор сразу пуст."""
+    gen = transaction_descriptions([])
+    assert list(gen) == []
+    with pytest.raises(StopIteration):
+        next(gen)
 
 
 def test_filter_by_currency_USD(transactions):
@@ -35,8 +47,8 @@ def test_filter_by_currency_USD(transactions):
 
 
 def test_filter_by_currency_RUB(transactions):
-    usd_transactions = filter_by_currency(transactions, "RUB")
-    assert next(usd_transactions) == {'id': 873106923,
+    rub_transactions = filter_by_currency(transactions, "RUB")
+    assert next(rub_transactions) == {'id': 873106923,
                                       'state': 'EXECUTED',
                                       'date': '2019-03-23T01:09:46.296404',
                                       'operationAmount': {
@@ -50,3 +62,17 @@ def test_filter_by_currency_RUB(transactions):
                                       'from': 'Счет 44812258784861134719',
                                       'to': 'Счет 74489636417521191160'
                                       }
+
+
+def test_filter_by_currency_missing_currency(transactions):
+    """Если транзакций в валюте нет"""
+    gen = filter_by_currency(transactions, "EUR")
+    with pytest.raises(StopIteration):
+        next(gen)
+
+
+def test_filter_by_currency_empty_list():
+    """Пустой список"""
+    gen = filter_by_currency([], "USD")
+    with pytest.raises(StopIteration):
+        next(gen)
