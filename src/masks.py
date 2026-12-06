@@ -2,7 +2,7 @@ def get_mask_card_number(name_card: str) -> str:
     """Функция, которая принимает номер карты
     и выводит номер в формате XXXX XX** **** XXXX"""
 
-    #проверка входных данных
+    # проверка входных данных
     if not isinstance(name_card, str):
         raise TypeError("name_card должен быть строкой")
     if len(name_card) != 16 or name_card == "":
@@ -15,7 +15,7 @@ def get_mask_account(name_card: str) -> str:
     """Функция, которая принимает номер карты
     и выводит номер в формате **XXXX"""
 
-    #проверка входных данных
+    # проверка входных данных
     if not isinstance(name_card, str):
         raise TypeError("name должен быть строкой")
     if len(name_card) != 20 or name_card == "":

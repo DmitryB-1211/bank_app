@@ -1,5 +1,6 @@
 from src.masks import get_mask_card_number, get_mask_account
 
+
 def mask_account_card(my_card: str) -> str:
     """Функция, обрабатывающая информацию о картах и о счетах"""
     card_in_parts = my_card.split(" ")
@@ -31,4 +32,3 @@ def get_date(data: str) -> str:
         raise TypeError("name должен быть строкой")
 
     return data[8:10] + "." + data[5:7] + "." + data[0:4]
-

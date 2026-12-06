@@ -1,6 +1,7 @@
 import pytest
 import src.widget
 
+
 @pytest.mark.parametrize('card, expected', [("Maestro 1596837868705199", 'Maestro 1596 83** **** 5199'),
                                             ("Счет 64686473678894779589", 'Счет **9589'),
                                             ("MasterCard 7158300734726758", 'MasterCard 7158 30** **** 6758'),
@@ -12,20 +13,25 @@ import src.widget
 def test_mask_account_card(card, expected):
     assert src.widget.mask_account_card(card) == expected
 
+
 def test_mask_account_card_not_spase():
     with pytest.raises(ValueError):
         src.widget.mask_account_card('Счет73654108430135874305')
 
-def test_mask_account_card_not_spase():
+
+def test_mask_account_card_not_spase_():
     with pytest.raises(TypeError):
         src.widget.mask_account_card('Счет cd654108430135874305')
+
 
 def test_get_date():
     assert src.widget.get_date("2024-03-11T02:26:18.671407") == "11.03.2024"
 
+
 def test_get_data_not_dat():
     with pytest.raises(ValueError):
         src.widget.get_date('')
+
 
 def test_get_data_not_str():
     with pytest.raises(TypeError):
